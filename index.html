@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern Scientific Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="controls">
+        <button id="theme-toggle" class="control-btn">☀️ Light</button>
+        <button id="mode-toggle" class="control-btn">🔄 Scientific</button>
+        <button id="cover-toggle" class="control-btn">📖 Close Cover</button>
+        <button id="power-btn" class="control-btn btn-shut">OFF</button>
+    </div>
+
+    <div class="calculator-wrapper">
+        <!-- The Cover -->
+        <div class="calculator-cover open" id="calc-cover">
+            <div class="solar-panel">
+                <div class="solar-cell"></div>
+                <div class="solar-cell"></div>
+                <div class="solar-cell"></div>
+                <div class="solar-cell"></div>
+            </div>
+            <div class="cover-logo">SCI-PRO</div>
+            <div class="tap-prompt">TAP TO OPEN</div>
+        </div>
+
+        <!-- The Calculator -->
+        <div class="calculator-grid" id="calc-body">
+            <div class="output">
+                <div data-previous-operand class="previous-operand"></div>
+                <div data-current-operand class="current-operand">0</div>
+            </div>
+
+            <button data-sci="sin" class="btn-sci">sin</button>
+            <button data-sci="cos" class="btn-sci">cos</button>
+            <button data-sci="tan" class="btn-sci">tan</button>
+            <button data-sci="log" class="btn-sci">log</button>
+            <button data-sci="ln" class="btn-sci">ln</button>
+
+            <button data-sci="sqrt" class="btn-sci">√</button>
+            <button data-sci="pow2" class="btn-sci">x²</button>
+            <button data-sci="powy" class="btn-sci">xʸ</button>
+            <button data-sci="pi" class="btn-sci">π</button>
+            <button data-sci="e" class="btn-sci">e</button>
+
+            <button data-all-clear class="btn-action">AC</button>
+            <button data-delete class="btn-action">⌫</button>
+            <button data-operation class="btn-op">%</button>
+            <button data-operation class="btn-op">÷</button>
+            <button data-sci="fact" class="btn-sci">x!</button>
+
+            <button data-number>7</button>
+            <button data-number>8</button>
+            <button data-number>9</button>
+            <button data-operation class="btn-op">×</button>
+            <button data-sci="inv" class="btn-sci btn-inv-extra">1/x</button>
+
+            <button data-number>4</button>
+            <button data-number>5</button>
+            <button data-number>6</button>
+            <button data-operation class="btn-op">−</button>
+            <button data-sci="abs" class="btn-sci">|x|</button>
+
+            <button data-number>1</button>
+            <button data-number>2</button>
+            <button data-number>3</button>
+            <button data-operation class="btn-op">+</button>
+            <button data-equals class="btn-op" id="equals-btn"
+                style="grid-row: span 2; border-radius: 30px; height: auto;">=</button>
+
+            <button data-number class="span-two">0</button>
+            <button data-number>.</button>
+            <button data-sci="exp" class="btn-sci">exp</button>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

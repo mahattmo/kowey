@@ -1,0 +1,392 @@
+/* --- CSS Reset & Base Styles --- */
+:root {
+    /* Theme Variables */
+    --bg-gradient: linear-gradient(135deg, #0f172a, #1e293b);
+    --calc-bg: #17181a;
+    --display-text: #ffffff;
+    --btn-num-bg: #2d2f33;
+    --btn-num-text: #ffffff;
+    --btn-num-hover: #3d3f43;
+    --btn-op-bg: #ff9f0a;
+    /* Orange accent */
+    --btn-op-text: #ffffff;
+    --btn-sci-bg: #414349;
+    /* Scientific buttons */
+    --btn-sci-text: #ffffff;
+    --btn-action-bg: #a5a5a5;
+    /* AC, Del */
+    --btn-action-text: #000000;
+    --btn-power-bg: #ef4444;
+    --cover-bg: #22252a;
+    --gap-size: 10px;
+    --btn-size: 58px;
+}
+
+body.light-mode {
+    --bg-gradient: linear-gradient(135deg, #f0f9ff, #e0f2fe);
+    --calc-bg: #f5f5f7;
+    --display-text: #1d1d1f;
+    --btn-num-bg: #ffffff;
+    --btn-num-text: #1d1d1f;
+    --btn-num-hover: #e8e8ed;
+    --btn-op-bg: #ff9f0a;
+    --btn-sci-bg: #d2d2d7;
+    --btn-sci-text: #1d1d1f;
+    --btn-action-bg: #e5e5e5;
+    --btn-action-text: #1d1d1f;
+    --cover-bg: #e5e5e7;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg-gradient);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s ease;
+    perspective: 1500px;
+    /* Essential for 3D flip */
+}
+
+/* --- Header Controls --- */
+.controls {
+    display: flex;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.control-btn {
+    background: var(--btn-num-bg);
+    border: none;
+    color: var(--btn-num-text);
+    padding: 10px 18px;
+    border-radius: 20px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.2s ease;
+}
+
+.control-btn:hover {
+    filter: brightness(1.2);
+}
+
+.btn-shut {
+    background-color: var(--btn-power-bg);
+    color: white;
+}
+
+/* --- Calculator Container Wrapper --- */
+.calculator-wrapper {
+    position: relative;
+    transform-style: preserve-3d;
+}
+
+/* --- Flip Cover --- */
+.calculator-cover {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--cover-bg);
+    border-radius: 30px;
+    z-index: 20;
+    transform-origin: left;
+    transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    cursor: pointer;
+    backface-visibility: hidden;
+}
+
+.calculator-cover.open {
+    transform: rotateY(-110deg);
+    pointer-events: none;
+}
+
+.cover-logo {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--display-text);
+    opacity: 0.6;
+    margin-bottom: 30px;
+    letter-spacing: 2px;
+}
+
+.solar-panel {
+    width: 120px;
+    height: 40px;
+    background: linear-gradient(to right, #2a2212, #3d3119);
+    border: 2px solid #1a1a1a;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2px;
+    padding: 2px;
+    border-radius: 4px;
+}
+
+.solar-cell {
+    background-color: #1a150b;
+    opacity: 0.5;
+}
+
+.tap-prompt {
+    position: absolute;
+    bottom: 40px;
+    font-size: 0.8rem;
+    color: var(--display-text);
+    opacity: 0.4;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        opacity: 0.2;
+    }
+
+    50% {
+        opacity: 0.6;
+    }
+
+    100% {
+        opacity: 0.2;
+    }
+}
+
+/* --- Calculator Container --- */
+.calculator-grid {
+    display: grid;
+    grid-template-columns: repeat(5, var(--btn-size));
+    grid-template-rows: minmax(120px, auto) repeat(6, var(--btn-size));
+    gap: var(--gap-size);
+    padding: 20px;
+    background-color: var(--calc-bg);
+    border-radius: 30px;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.6);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+/* Basic Mode Tweak */
+.calculator-grid.basic-mode {
+    grid-template-columns: repeat(4, var(--btn-size));
+}
+
+.calculator-grid.basic-mode .btn-sci {
+    display: none;
+}
+
+.calculator-grid.basic-mode .btn-inv-extra {
+    display: none;
+}
+
+.calculator-grid.basic-mode .output {
+    grid-column: 1 / 5;
+}
+
+.calculator-grid.basic-mode .span-two {
+    grid-column: span 2;
+}
+
+/* Power Off State */
+.calculator-grid.off {
+    opacity: 0.5;
+    pointer-events: none;
+    filter: grayscale(1);
+}
+
+.calculator-grid.off .output * {
+    visibility: hidden;
+}
+
+/* --- Display Section --- */
+.output {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    flex-direction: column;
+    padding: 15px 10px;
+    text-align: right;
+    overflow: hidden;
+    transition: all 0.3s;
+}
+
+.output .previous-operand {
+    color: var(--display-text);
+    opacity: 0.5;
+    font-size: 1rem;
+    min-height: 1.2rem;
+    margin-bottom: 4px;
+}
+
+.output .current-operand {
+    color: var(--display-text);
+    font-size: 2.5rem;
+    font-weight: 300;
+    white-space: nowrap;
+}
+
+/* --- Buttons --- */
+button:not(.control-btn) {
+    cursor: pointer;
+    font-size: 1.1rem;
+    font-weight: 500;
+    border: none;
+    outline: none;
+    background-color: var(--btn-num-bg);
+    color: var(--btn-num-text);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: filter 0.2s, transform 0.1s;
+}
+
+button:not(.control-btn):hover {
+    filter: brightness(1.3);
+}
+
+button:not(.control-btn):active {
+    transform: scale(0.92);
+}
+
+.span-two {
+    grid-column: span 2;
+    width: auto;
+    border-radius: 40px;
+    justify-content: center;
+}
+
+.btn-op {
+    background-color: var(--btn-op-bg);
+    color: var(--btn-op-text);
+    font-size: 1.5rem;
+}
+
+.btn-sci {
+    background-color: var(--btn-sci-bg);
+    color: var(--btn-sci-text);
+    font-size: 0.9rem;
+}
+
+.btn-action {
+    background-color: var(--btn-action-bg);
+    color: var(--btn-action-text);
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+/* --- Responsive Design --- */
+/* Tablet and smaller desktop adjustments */
+@media (max-width: 768px) {
+    :root {
+        --btn-size: 55px;
+        --gap-size: 9px;
+    }
+
+    .output .current-operand {
+        font-size: 2.2rem;
+    }
+
+    .controls {
+        gap: 10px;
+    }
+
+    .control-btn {
+        padding: 8px 15px;
+        font-size: 0.8rem;
+    }
+
+    .cover-logo {
+        font-size: 1.3rem;
+    }
+}
+
+/* Mobile adjustments */
+@media (max-width: 480px) {
+    :root {
+        --btn-size: 50px;
+        --gap-size: 8px;
+    }
+
+    .output .current-operand {
+        font-size: 2rem;
+    }
+
+    .controls {
+        flex-wrap: wrap;
+        gap: 8px;
+        justify-content: center;
+    }
+
+    .control-btn {
+        padding: 6px 12px;
+        font-size: 0.75rem;
+    }
+
+    .cover-logo {
+        font-size: 1.2rem;
+    }
+
+    .tap-prompt {
+        font-size: 0.7rem;
+        bottom: 30px;
+    }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+    :root {
+        --btn-size: 45px;
+        --gap-size: 6px;
+    }
+
+    .output {
+        padding: 10px 8px;
+    }
+
+    .output .current-operand {
+        font-size: 1.8rem;
+    }
+
+    .output .previous-operand {
+        font-size: 0.9rem;
+    }
+
+    .controls {
+        margin-bottom: 15px;
+    }
+
+    .control-btn {
+        padding: 5px 10px;
+        font-size: 0.7rem;
+    }
+
+    .cover-logo {
+        font-size: 1rem;
+        margin-bottom: 20px;
+    }
+
+    .tap-prompt {
+        font-size: 0.6rem;
+        bottom: 20px;
+    }
+}
